@@ -13,6 +13,11 @@ public class Person {
 
     }
 
+    @Override
+    public String toString() {
+        return lastName + ", " + firstName + " (" + age + "yrs).";
+    }
+
     public String getFirstName() {
         return firstName;
     }

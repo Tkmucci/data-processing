@@ -62,16 +62,38 @@ public class Program {
         }
         else {
 
-            System.out.println("\nmatches: " + match.size() + " person(s) found:");
-            for (Person personMatch : match) {
+//            System.out.println("\nmatches: " + match.size() + " person(s) found:");
+//            for (Person personMatch : match) {
+//
+//                System.out.println(personMatch.getLastName() + ", " + personMatch.getFirstName() + " (" + personMatch.getAge() + "yrs).");
+//
+//                System.out.println("\nPrinted using lambda function: ");
+//
+//            }
 
-                System.out.println(personMatch.getLastName() + ", " + personMatch.getFirstName() + " (" + personMatch.getAge() + "yrs).");
-            }
+            System.out.println("\nPrinted using lambda function: ");
+            match.forEach(System.out::println);
         }
 
         System.out.println("\nThe youngest age is: " + youngest);
         System.out.println("The oldest age is: " + oldest);
-        System.out.printf("Average age of all people in the original list: %.2f", averageAge);
+        System.out.printf("Average age of all people in the original list: %.2f%n", averageAge);
+
+        List<String> people = new ArrayList<String>();
+
+        people.add("David");
+        people.add("Santan");
+        people.add("Christopher");
+        people.add("Wallace");
+        people.add("Refiloe");
+        people.add("Ed");
+        people.add("Senzo");
+        people.add("Jermaine");
+        people.add("Nsikayesizwe");
+        people.add("Kendrick");
+
+        System.out.println("\nPeople: ");
+        people.forEach(System.out::println);
 
     }
 
