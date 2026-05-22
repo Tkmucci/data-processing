@@ -1,10 +1,13 @@
 package com.pluralsight.loops;
 
+import com.pluralsight.Person;
+import com.pluralsight.streams.StreamsProgram;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Program {
+public class LoopsProgram {
 
     static private final Scanner userInput = new Scanner(System.in);
     public static void main(String[] args) {
@@ -12,16 +15,7 @@ public class Program {
         List<Person> myPerson = new ArrayList<>();
         List<Person> match = new ArrayList<>();
 
-        myPerson.add(new Person("David","Goliath",4000));
-        myPerson.add(new Person("Santan","Dave",27));
-        myPerson.add(new Person("Christopher","Brown",37));
-        myPerson.add(new Person("Wallace","Chirumiko",43));
-        myPerson.add(new Person("Refiloe","Phoolo",35));
-        myPerson.add(new Person("Ed","Sheeran",35));
-        myPerson.add(new Person("Senzo","Vilakazi",37));
-        myPerson.add(new Person("Jermaine","Cole",41));
-        myPerson.add(new Person("Nsikayesizwe","Ngcobo",29));
-        myPerson.add(new Person("Kendrick","Duckworth",38));
+        StreamsProgram.newList(myPerson);
 
         System.out.print("Who are you looking for?: ");
         String search = userInput.nextLine().trim();
