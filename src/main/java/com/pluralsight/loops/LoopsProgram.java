@@ -13,7 +13,6 @@ public class LoopsProgram {
     public static void main(String[] args) {
 
         List<Person> myPerson = new ArrayList<>();
-        List<Person> match = new ArrayList<>();
 
         StreamsProgram.newList(myPerson);
 
@@ -21,34 +20,17 @@ public class LoopsProgram {
         String search = userInput.nextLine().trim();
         System.out.println("Searching for: " + search);
 
-        int count = 0;
-        int totalAge = 0;
         int oldest = myPerson.get(0).getAge();
         int youngest = myPerson.get(0).getAge();
 
 
-        for (Person person : myPerson) {
+        //filtering matches using streams
+        List<Person> match = myPerson.stream()
+                .filter(person -> person.getFirstName().toLowerCase().contains(search)
+                        || person.getLastName().toLowerCase().contains(search))
+                .toList();
 
-            if (person.getFirstName().toLowerCase().contains(search) || person.getLastName().toLowerCase().contains(search) ) {
-
-                match.add(person);
-            }
-
-            count++;
-            totalAge += person.getAge();
-
-            //find oldest
-            if (person.getAge() > oldest) {
-                oldest = person.getAge();
-            }
-
-            //find youngest
-            if (person.getAge() < youngest) {
-                youngest = person.getAge();
-            }
-        }
-
-        double averageAge = (double) totalAge / count;
+        //double averageAge = (double) totalAge / count;
 
         if (match.isEmpty()){
 
@@ -71,7 +53,7 @@ public class LoopsProgram {
 
         System.out.println("\nThe youngest age is: " + youngest);
         System.out.println("The oldest age is: " + oldest);
-        System.out.printf("Average age of all people in the original list: %.2f%n", averageAge);
+        //System.out.printf("Average age of all people in the original list: %.2f%n", averageAge);
 
         List<String> people = new ArrayList<String>();
 
