@@ -10,6 +10,7 @@ public class Program {
     public static void main(String[] args) {
 
         List<Person> myPerson = new ArrayList<>();
+        List<Person> match = new ArrayList<>();
 
         myPerson.add(new Person("David","Goliath",4000));
         myPerson.add(new Person("Santan","Dave",27));
@@ -23,7 +24,7 @@ public class Program {
         myPerson.add(new Person("Kendrick","Duckworth",38));
 
         System.out.println("Who are you looking for?: ");
-        String search = userInput.nextLine();
+        String search = userInput.nextLine().trim();
         System.out.println("Searching for: " + search);
 
 
@@ -31,7 +32,21 @@ public class Program {
 
             if (person.getFirstName().toLowerCase().contains(search) || person.getLastName().toLowerCase().contains(search) ) {
 
-                System.out.println(person.getLastName() + ", " + person.getFirstName() + " (" + person.getAge() + "yrs).");
+                match.add(person);
+            }
+        }
+
+
+        if (match.isEmpty()){
+
+            System.out.println("⚠️:No person found");
+        }
+        else {
+
+            System.out.println("\nmatches: " + match.size() + " person(s) found:");
+            for (Person personMatch : match) {
+
+                System.out.println(personMatch.getLastName() + ", " + personMatch.getFirstName() + " (" + personMatch.getAge() + "yrs).");
             }
         }
 
