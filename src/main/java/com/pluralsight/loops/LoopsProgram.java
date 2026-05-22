@@ -10,6 +10,7 @@ import java.util.Scanner;
 public class LoopsProgram {
 
     static private final Scanner userInput = new Scanner(System.in);
+
     public static void main(String[] args) {
 
         List<Person> myPerson = new ArrayList<>();
@@ -20,7 +21,6 @@ public class LoopsProgram {
         String search = userInput.nextLine().trim();
         System.out.println("Searching for: " + search);
 
-        int oldest = myPerson.get(0).getAge();
         int youngest = myPerson.get(0).getAge();
 
 
@@ -33,6 +33,10 @@ public class LoopsProgram {
         double averageAge = myPerson.stream()
                 .map(Person::getAge)
                 .reduce(0, Integer::sum) / (double) myPerson.size();
+
+        int oldest = myPerson.stream()
+                .map(Person::getAge)
+                .reduce(Integer.MIN_VALUE, Integer::max);;
 
         if (match.isEmpty()){
 
