@@ -30,7 +30,9 @@ public class LoopsProgram {
                         || person.getLastName().toLowerCase().contains(search))
                 .toList();
 
-        //double averageAge = (double) totalAge / count;
+        double averageAge = myPerson.stream()
+                .map(Person::getAge)
+                .reduce(0, Integer::sum) / (double) myPerson.size();
 
         if (match.isEmpty()){
 
@@ -53,7 +55,7 @@ public class LoopsProgram {
 
         System.out.println("\nThe youngest age is: " + youngest);
         System.out.println("The oldest age is: " + oldest);
-        //System.out.printf("Average age of all people in the original list: %.2f%n", averageAge);
+        System.out.printf("Average age of all people in the original list: %.2f%n", averageAge);
 
         List<String> people = new ArrayList<String>();
 
