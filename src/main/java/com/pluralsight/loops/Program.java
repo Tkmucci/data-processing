@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 public class Program {
 
-    static private Scanner userInput = new Scanner(System.in);
+    static private final Scanner userInput = new Scanner(System.in);
     public static void main(String[] args) {
 
         List<Person> myPerson = new ArrayList<>();
@@ -23,12 +23,14 @@ public class Program {
         myPerson.add(new Person("Nsikayesizwe","Ngcobo",29));
         myPerson.add(new Person("Kendrick","Duckworth",38));
 
-        System.out.println("Who are you looking for?: ");
+        System.out.print("Who are you looking for?: ");
         String search = userInput.nextLine().trim();
         System.out.println("Searching for: " + search);
 
         int count = 0;
         int totalAge = 0;
+        int oldest = myPerson.get(0).getAge();
+        int youngest = myPerson.get(0).getAge();
 
 
         for (Person person : myPerson) {
@@ -40,6 +42,16 @@ public class Program {
 
             count++;
             totalAge += person.getAge();
+
+            //find oldest
+            if (person.getAge() > oldest) {
+                oldest = person.getAge();
+            }
+
+            //find youngest
+            if (person.getAge() < youngest) {
+                youngest = person.getAge();
+            }
         }
 
         double averageAge = (double) totalAge / count;
@@ -57,6 +69,8 @@ public class Program {
             }
         }
 
+        System.out.println("\nThe youngest age is: " + youngest);
+        System.out.println("The oldest age is: " + oldest);
         System.out.printf("Average age of all people in the original list: %.2f", averageAge);
 
     }
