@@ -2,9 +2,11 @@ package com.pluralsight.loops;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class Program {
 
+    static private Scanner userInput = new Scanner(System.in);
     public static void main(String[] args) {
 
         List<Person> myPerson = new ArrayList<>();
@@ -19,10 +21,18 @@ public class Program {
         myPerson.add(new Person("Jermaine","Cole",41));
         myPerson.add(new Person("Nsikayesizwe","Ngcobo",29));
         myPerson.add(new Person("Kendrick","Duckworth",38));
-        
+
+        System.out.println("Who are you looking for?: ");
+        String search = userInput.nextLine();
+        System.out.println("Searching for: " + search);
+
+
         for (Person person : myPerson) {
 
-            System.out.println(person.getLastName()+ ", " + person.getFirstName() +  " (" + person.getAge() + "yrs).");
+            if (person.getFirstName().toLowerCase().contains(search) || person.getLastName().toLowerCase().contains(search) ) {
+
+                System.out.println(person.getLastName() + ", " + person.getFirstName() + " (" + person.getAge() + "yrs).");
+            }
         }
 
     }
