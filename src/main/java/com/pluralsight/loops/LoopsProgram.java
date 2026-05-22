@@ -21,9 +21,6 @@ public class LoopsProgram {
         String search = userInput.nextLine().trim();
         System.out.println("Searching for: " + search);
 
-        int youngest = myPerson.get(0).getAge();
-
-
         //filtering matches using streams
         List<Person> match = myPerson.stream()
                 .filter(person -> person.getFirstName().toLowerCase().contains(search)
@@ -36,7 +33,11 @@ public class LoopsProgram {
 
         int oldest = myPerson.stream()
                 .map(Person::getAge)
-                .reduce(Integer.MIN_VALUE, Integer::max);;
+                .reduce(Integer.MIN_VALUE, Integer::max);
+
+        int youngest = myPerson.stream()
+                .map(Person::getAge)
+                .reduce(Integer.MAX_VALUE, Integer::min);
 
         if (match.isEmpty()){
 
