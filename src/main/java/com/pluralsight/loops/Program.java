@@ -16,8 +16,8 @@ public class Program {
         myPerson.add(new Person("Santan","Dave",27));
         myPerson.add(new Person("Christopher","Brown",37));
         myPerson.add(new Person("Wallace","Chirumiko",43));
-        myPerson.add(new Person("Rafiloe","Phoolo",35));
-        myPerson.add(new Person("Ed","Shereen",35));
+        myPerson.add(new Person("Refiloe","Phoolo",35));
+        myPerson.add(new Person("Ed","Sheeran",35));
         myPerson.add(new Person("Senzo","Vilakazi",37));
         myPerson.add(new Person("Jermaine","Cole",41));
         myPerson.add(new Person("Nsikayesizwe","Ngcobo",29));
@@ -27,6 +27,9 @@ public class Program {
         String search = userInput.nextLine().trim();
         System.out.println("Searching for: " + search);
 
+        int count = 0;
+        int totalAge = 0;
+
 
         for (Person person : myPerson) {
 
@@ -34,8 +37,12 @@ public class Program {
 
                 match.add(person);
             }
+
+            count++;
+            totalAge += person.getAge();
         }
 
+        double averageAge = (double) totalAge / count;
 
         if (match.isEmpty()){
 
@@ -49,6 +56,8 @@ public class Program {
                 System.out.println(personMatch.getLastName() + ", " + personMatch.getFirstName() + " (" + personMatch.getAge() + "yrs).");
             }
         }
+
+        System.out.printf("Average age of all people in the original list: %.2f", averageAge);
 
     }
 
